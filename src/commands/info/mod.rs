@@ -104,7 +104,7 @@ fn delimiter_display(d: u8) -> String {
 /// すべての候補が機能しなければデフォルトでカンマ。
 /// 同点は候補の並び順 (カンマ → タブ → パイプ → セミコロン) で先勝ち。
 fn detect_delimiter(text: &str) -> u8 {
-    const CANDIDATES: [u8; 4] = [b',', b'\t', b'|', b';'];
+    const CANDIDATES: [u8; 4] = *b",\t|;";
     const SAMPLE_LINES: usize = 10;
     let lines: Vec<&str> = text.lines().take(SAMPLE_LINES).collect();
     if lines.is_empty() {
